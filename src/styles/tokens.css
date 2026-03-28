@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  --bg: #f5efe3;
+  --bg-glow: rgba(189, 126, 44, 0.18);
+  --surface: rgba(255, 250, 242, 0.88);
+  --surface-strong: rgba(255, 248, 237, 0.96);
+  --border: rgba(58, 40, 22, 0.12);
+  --text: #1d1712;
+  --muted: #62584b;
+  --accent: #0d6d57;
+  --accent-strong: #0a5443;
+  --support-accent: #b7652f;
+  --support-accent-strong: #9a4d20;
+  --support-surface: rgba(191, 110, 45, 0.08);
+  --kofi-heart: #ff6433;
+  --shadow: 0 28px 80px rgba(54, 35, 8, 0.14);
+  --status-live: rgba(13, 109, 87, 0.1);
+  --status-degraded: rgba(164, 73, 21, 0.1);
+  --cta-bg: #0d6d57;
+  --cta-bg-hover: #0a5443;
+  --cta-text: #f8fffd;
+  --cta-border: transparent;
+  --cta-shadow: 0 18px 40px rgba(13, 109, 87, 0.26);
+  --cta-blocked-bg: rgba(255, 248, 237, 0.82);
+  --cta-blocked-border: rgba(58, 40, 22, 0.14);
+  --cta-blocked-text: #56483a;
+  --cta-loading-bg: #0d6d57;
+  --cta-loading-border: transparent;
+  --cta-loading-text: #f8fffd;
+  --mascot-stroke: rgba(58, 40, 22, 0.88);
+  --mascot-fill: rgba(255, 250, 242, 0.5);
+  font-family:
+    Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1116;
+  --bg-glow: rgba(44, 123, 150, 0.22);
+  --surface: rgba(16, 24, 31, 0.82);
+  --surface-strong: rgba(20, 28, 35, 0.94);
+  --border: rgba(187, 217, 224, 0.14);
+  --text: #edf4f2;
+  --muted: #9bb0ad;
+  --accent: #6ee7c8;
+  --accent-strong: #9cf6de;
+  --support-accent: #ffb46f;
+  --support-accent-strong: #ffd2a7;
+  --support-surface: rgba(255, 180, 111, 0.08);
+  --kofi-heart: #ff8b68;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.34);
+  --status-live: rgba(110, 231, 200, 0.12);
+  --status-degraded: rgba(255, 169, 108, 0.12);
+  --cta-bg: #157f68;
+  --cta-bg-hover: #1d967b;
+  --cta-text: #f6fffd;
+  --cta-border: rgba(209, 247, 239, 0.18);
+  --cta-shadow: 0 20px 42px rgba(16, 127, 104, 0.34);
+  --cta-blocked-bg: rgba(20, 28, 35, 0.94);
+  --cta-blocked-border: rgba(187, 217, 224, 0.18);
+  --cta-blocked-text: #dce8e6;
+  --cta-loading-bg: #106d59;
+  --cta-loading-border: rgba(209, 247, 239, 0.16);
+  --cta-loading-text: #f6fffd;
+  --mascot-stroke: rgba(205, 229, 224, 0.88);
+  --mascot-fill: rgba(126, 176, 165, 0.12);
+}

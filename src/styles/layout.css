@@ -1,0 +1,22 @@
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+}
+
+.noscript {
+  width: min(100% - 2rem, 40rem);
+  margin: -4rem auto 2rem;
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--muted);
+  text-align: center;
+}

@@ -1,0 +1,55 @@
+@media (max-width: 640px) {
+  .shell {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  h1 {
+    max-width: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .generate-button,
+  .challenge-button,
+  .support-link {
+    width: 100%;
+    justify-self: stretch;
+    text-align: center;
+  }
+
+  .theme-toggle {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .actions-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .support-note {
+    width: auto;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .sloppy-mascot {
+    left: -1.75rem;
+    bottom: 1.15rem;
+    width: clamp(4.1rem, 18vw, 5.6rem);
+    opacity: 0.84;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joke {
+    transition: none;
+  }
+
+  .joke[data-typing="true"]::after {
+    animation: none;
+  }
+}

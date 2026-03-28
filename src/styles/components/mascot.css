@@ -1,0 +1,24 @@
+.sloppy-mascot {
+  position: fixed;
+  left: clamp(-2.8rem, -4vw, -1.15rem);
+  bottom: clamp(1rem, 11vh, 4.75rem);
+  width: clamp(5.25rem, 12vw, 8.5rem);
+  height: auto;
+  color: var(--mascot-stroke);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.14));
+}
+
+.sloppy-mascot .sloppy-head {
+  fill: var(--mascot-fill);
+}
+
+.sloppy-mascot .sloppy-eye {
+  fill: currentColor;
+}
+
+.sloppy-mascot .sloppy-hair {
+  stroke: var(--support-accent);
+}

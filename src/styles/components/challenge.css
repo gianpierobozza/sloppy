@@ -1,0 +1,50 @@
+.challenge-panel {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem 1rem 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 70%),
+    var(--surface);
+}
+
+.challenge-status {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.turnstile-slot[hidden],
+.challenge-button[hidden] {
+  display: none;
+}
+
+.challenge-button {
+  appearance: none;
+  justify-self: start;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.challenge-button:hover,
+.challenge-button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.challenge-button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.challenge-button:disabled {
+  opacity: 0.72;
+  cursor: default;
+}

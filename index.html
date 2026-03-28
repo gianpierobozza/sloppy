@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html {
+        background: #f5efe3;
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        html {
+          background: #0d1116;
+          color-scheme: dark;
+        }
+      }
+
+      html:not([data-app-ready]) body {
+        visibility: hidden;
+      }
+
+      html:not([data-app-ready]) .sloppy-mascot {
+        display: none;
+      }
+    </style>
+    <noscript>
+      <style>
+        html:not([data-app-ready]) body {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="A single-page AI joke generator that live-roasts AI slop, big tech, and startup magical thinking through one tiny serverless API."
+    />
+    <title>Sloppy</title>
+  </head>
+  <body>
+    <svg
+      class="sloppy-mascot"
+      viewBox="0 0 160 280"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="sloppy-head"
+          d="M54 38C54 18 80 10 104 18C122 24 126 54 118 72C110 88 82 96 62 84C46 74 42 56 54 38Z"
+        />
+        <path class="sloppy-hair" d="M76 18L72 2L84 16L98 4L96 20" />
+        <path class="sloppy-brow" d="M72 42L82 40" />
+        <path class="sloppy-brow" d="M93 41L104 45" />
+        <circle class="sloppy-eye" cx="78" cy="52" r="3" />
+        <circle class="sloppy-eye" cx="98" cy="54" r="3" />
+        <path class="sloppy-mouth" d="M73 69C82 75 93 75 104 70" />
+        <path class="sloppy-neck" d="M83 88L82 104" />
+        <path class="sloppy-body" d="M58 102C60 124 62 146 78 170C84 176 96 176 104 170C114 162 112 132 104 102" />
+        <path class="sloppy-arm" d="M58 124C36 130 18 146 14 176" />
+        <path class="sloppy-arm" d="M106 123C126 126 142 138 150 156" />
+        <path class="sloppy-hand" d="M150 156L156 152" />
+        <path class="sloppy-leg" d="M78 170L62 236" />
+        <path class="sloppy-leg" d="M98 170L122 232" />
+        <path class="sloppy-foot" d="M56 238L74 242" />
+        <path class="sloppy-foot" d="M118 234L132 246" />
+      </g>
+    </svg>
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-row">
+          <p class="eyebrow">ai slop live generated "satire"</p>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch theme"
+            title="Switch theme"
+          >
+            <svg
+              class="theme-icon theme-icon--sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4.25" />
+              <path d="M12 2.25V5" />
+              <path d="M12 19V21.75" />
+              <path d="M4.93 4.93L6.88 6.88" />
+              <path d="M17.12 17.12L19.07 19.07" />
+              <path d="M2.25 12H5" />
+              <path d="M19 12H21.75" />
+              <path d="M4.93 19.07L6.88 17.12" />
+              <path d="M17.12 6.88L19.07 4.93" />
+            </svg>
+            <svg
+              class="theme-icon theme-icon--moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M18.4 14.2C17.3 15.7 15.55 16.65 13.6 16.65C10.25 16.65 7.55 13.95 7.55 10.6C7.55 8.65 8.5 6.9 10 5.8C5.95 6.55 3 10.1 3 14.35C3 19.15 6.85 23 11.65 23C15.9 23 19.45 20.05 20.2 16C19.65 15.55 19 14.95 18.4 14.2Z"
+              />
+            </svg>
+          </button>
+        </div>
+        <h1>Get your Daily AI Slop Jokes</h1>
+        <p class="lede">
+          One fresh joke at a time about AI slop, big-tech theater, and the
+          endless comedy of machine-made certainty, generated live on request.
+        </p>
+        <section class="stats" aria-label="Generation statistics">
+          <article class="stat-card">
+            <p class="stat-label">Summons To Sloppy</p>
+            <p id="total-requests" class="stat-value">No fresh bad ideas</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Operational Embarrassments</p>
+            <p id="total-errors" class="stat-value">Zero board-level incidents</p>
+          </article>
+        </section>
+      </header>
+
+      <section id="joke-panel" class="panel" aria-live="polite">
+        <p id="joke-status" class="status">
+          Press the button and we will ask a stronger hosted model for one dry
+          line of AI-industry disappointment.
+        </p>
+        <div
+          id="generation-meter"
+          class="generation-meter"
+          hidden
+          aria-hidden="true"
+        >
+          <div class="generation-meter-track">
+            <div id="generation-meter-fill" class="generation-meter-fill"></div>
+          </div>
+        </div>
+        <p id="joke-output" class="joke">
+          No dusty database. No prewritten punchlines. No browser-melting local
+          model. Every joke is generated live through one tiny API route.
+        </p>
+      </section>
+
+      <section id="challenge-panel" class="challenge-panel" aria-live="polite">
+        <p id="challenge-status" class="challenge-status">
+          Human checkpoint is waking up and preparing its usual ceremony.
+        </p>
+        <div
+          id="turnstile-slot"
+          class="turnstile-slot"
+          hidden
+          aria-hidden="true"
+        ></div>
+        <button
+          id="mock-turnstile-button"
+          class="challenge-button"
+          type="button"
+          hidden
+        >
+          Confirm I Am Probably Human
+        </button>
+      </section>
+
+      <section class="actions-panel" aria-label="Primary actions">
+        <div class="actions-row">
+          <button
+            id="generate-button"
+            class="generate-button"
+            type="button"
+            data-state="challenge-blocked"
+          >
+            Generate joke
+          </button>
+          <a
+            id="kofi-link"
+            class="support-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <span id="kofi-link-label">Buy me a Ko-fi</span>
+            <svg
+              class="kofi-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                class="kofi-icon-cup"
+                d="M4.5 8.25H17.25V13.25C17.25 16.15 14.9 18.5 12 18.5H9.75C6.85 18.5 4.5 16.15 4.5 13.25V8.25Z"
+              />
+              <path
+                class="kofi-icon-handle"
+                d="M17.25 9.5H18C19.8 9.5 21.25 10.95 21.25 12.75C21.25 14.55 19.8 16 18 16H17.25"
+              />
+              <path class="kofi-icon-saucer" d="M6 20H16.75" />
+              <path
+                class="kofi-icon-heart"
+                d="M11.1 10.25C10.55 9.55 9.2 9.45 8.55 10.35C7.95 11.2 8.2 12.6 9.2 13.35L10.9 14.65C11 14.72 11.15 14.72 11.25 14.65L12.95 13.35C13.95 12.6 14.2 11.2 13.6 10.35C12.95 9.45 11.6 9.55 11.1 10.25Z"
+              />
+            </svg>
+          </a>
+        </div>
+        <p id="support-note" class="support-note" hidden>
+          Fund the ongoing mockery of AI certainty.
+        </p>
+      </section>
+
+      <footer class="site-footnote" aria-label="Disclaimer">
+        <p class="site-footnote-label">Small Print, Large Regret</p>
+        <p class="site-footnote-copy">
+          Sloppy is a joke and a technical exercise in AI-generated content.
+          The creator is not responsible for whatever the model, the generated
+          assets, or the rest of the synthetic nonsense decide to produce here.
+          Treat the whole page as satire, experiment, and a polite warning
+          about what happens when machines are invited to write.
+        </p>
+      </footer>
+    </main>
+
+    <noscript class="noscript">
+      This page needs JavaScript to ask the robots for a fresh joke.
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

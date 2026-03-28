@@ -1,0 +1,58 @@
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  border-radius: 1.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel[data-kind="generated"] {
+  background:
+    linear-gradient(180deg, var(--status-live), transparent 50%),
+    var(--surface-strong);
+}
+
+.panel[data-kind="degraded"] {
+  background:
+    linear-gradient(180deg, var(--status-degraded), transparent 50%),
+    var(--surface-strong);
+}
+
+.panel[data-state="loading"] {
+  opacity: 0.82;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.joke {
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  line-height: 1.38;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    filter 220ms ease;
+}
+
+.joke.joke--fading {
+  opacity: 0;
+  transform: translateY(-0.25rem);
+  filter: blur(0.2rem);
+}
+
+.joke[data-typing="true"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.09em;
+  block-size: 0.88em;
+  margin-inline-start: 0.08em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  border-radius: 999px;
+  animation: type-caret-blink 1s steps(1, end) infinite;
+}

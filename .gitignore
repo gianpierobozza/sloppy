@@ -1,0 +1,7 @@
+dist
+node_modules
+.test-dist
+.vercel
+.env.local
+.env
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "name": "sloppy",
+  "description": "Minimal single-page site that generates live AI jokes about AI slop, big-tech theater, and startup magical thinking.",
+  "keywords": [
+    "ai",
+    "satire",
+    "jokes",
+    "gemini",
+    "vercel",
+    "vite",
+    "typescript",
+    "turnstile",
+    "rate-limiting"
+  ],
+  "license": "UNLICENSED",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "check": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "test": "node ./node_modules/typescript/bin/tsc -p tsconfig.test.json && node ./.test-dist/tests/joke-validator.test.js && node ./.test-dist/tests/joke-validation-modules.test.js && node ./.test-dist/tests/gemini-candidates.test.js && node ./.test-dist/tests/joke-api-local.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}
